@@ -4,6 +4,7 @@
 
     brews = [
       "bitwarden-cli"
+      "azure-cli"
     ];
     casks = [
       "alacritty"
@@ -18,6 +19,7 @@
       "tunnelblick"
       "bitwarden"
       "mullvadvpn"
+      "gcloud-cli"
     ];
   };
 }

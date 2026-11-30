@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, ... }:
+{ inputs, config, pkgs, lib, ... }:
 
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -26,6 +26,9 @@
     docker
     docker-compose
     devenv
+    google-cloud-sql-proxy # `cloud-sql-proxy` — IAM-authed tunnel to Cloud SQL (gcloud cask provides gcloud itself)
+    typst # Typesetting engine for the monthly report PDF (scripts/monthly-report/assemble.ts)
+    (pkgs.callPackage ./mkproject { }) # `mkproject` — scaffold a new devenv-based project
     # # Adds the 'hello' command to your environment. It prints a friendly
     # # "Hello, world!" when run.
     # pkgs.hello
@@ -61,10 +64,19 @@
     ".fzf".source = ./.fzf;
     ".config/nvim".source = ./nvim;
     ".config/alacritty".source = ./alacritty;
-    ".config/karabiner".source = ./karabiner;
     ".config/colima/default/colima.yaml".source = ./colima/default/colima.yaml;
     ".config/docker/config.json".source = ./docker/config.json;
   };
+
+  # Karabiner-Elements (17+) refuses to run with a read-only karabiner.json, so
+  # copy it in as a writable file instead of symlinking into the Nix store.
+  # The repo version still wins: it's re-copied on every switch.
+  home.activation.karabinerConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    dir="$HOME/.config/karabiner"
+    if [ -L "$dir" ]; then run rm "$dir"; fi
+    run mkdir -p "$dir"
+    run install -m 644 ${./karabiner/karabiner.json} "$dir/karabiner.json"
+  '';
 
   # Home Manager can also manage your environment variables through
   # 'home.sessionVariables'. These will be explicitly sourced when using a

@@ -16,6 +16,13 @@
   nix.enable = false;
   nix.settings.experimental-features = "nix-command flakes";
   programs.zsh.enable = true;
+  # home-manager's zsh module (home.nix) fully configures the interactive
+  # shell (completion, prompt) for this user already. Leaving these on
+  # doubles up compinit/promptinit at the system level, which was adding
+  # ~1.5s to every new shell (a second full completion-dump rebuild).
+  programs.zsh.enableGlobalCompInit = false;
+  programs.zsh.enableBashCompletion = false;
+  programs.zsh.promptInit = "";
   users.users.isacskoglund.home = "/Users/isacskoglund";
   system = {
     primaryUser = "isacskoglund";
@@ -37,5 +44,9 @@
         auth       optional       ${pkgs.pam-reattach}/lib/pam/pam_reattach.so ignore_ssh
         auth       sufficient     pam_tid.so
     '';
+    etc."nix/nix.custom.conf".text = ''
+    experimental-features = nix-command flakes
+    trusted-users = root isacskoglund @admin
+  '';
   };
 }

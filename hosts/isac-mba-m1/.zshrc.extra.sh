@@ -1,3 +1,11 @@
+# Enable vi keybindings. Without this, zsh's "main" keymap stays linked to
+# "emacs", and widgets like vi-insert (bound to `i`, `a`, etc. in vicmd) drop
+# you back into the emacs keymap instead of viins. Escape then behaves as an
+# emacs meta-prefix (waiting for a second key) instead of leaving insert mode
+# — the "stuck in insert mode" bug. The zle-line-init hook below papered over
+# this only for the very start of a line, not for re-entering insert mid-line.
+bindkey -v
+
 eval "$(fzf --zsh)"
 
 autoload -U promptinit; promptinit
@@ -6,10 +14,12 @@ zstyle ':prompt:pure:prompt:*' color red
 zstyle ':prompt:pure:git:stash' show yes 
 prompt pure
 
-zstyle ':completion:*' menu select 
+zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zmodload zsh/complist
-compinit
+# compinit already ran above (home-manager's zsh module runs it before this
+# file is sourced); calling it again here was regenerating the completion
+# dump from scratch a second time, adding ~1.5s to every shell startup.
 _comp_options+=(globdots)
 
 bindkey -M menuselect 'h' vi-backward-char

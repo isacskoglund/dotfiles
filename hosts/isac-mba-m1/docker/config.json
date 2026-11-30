@@ -1,4 +1,7 @@
 {
     "auths": {},
-    "currentContext": "colima"
+    "currentContext": "colima",
+    "credHelpers": {
+        "europe-north1-docker.pkg.dev": "gcloud"
+    }
 }
