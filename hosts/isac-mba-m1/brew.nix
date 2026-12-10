@@ -2,9 +2,11 @@
   homebrew = {
     enable = true;
 
+    # Uninstall (and remove app data of) anything not declared below on every switch.
+    onActivation.cleanup = "zap";
+
     brews = [
       "bitwarden-cli"
-      "azure-cli"
     ];
     casks = [
       "alacritty"
@@ -15,11 +17,11 @@
       "rectangle"
       "skim"
       "visual-studio-code"
-      "cursor"
       "tunnelblick"
       "bitwarden"
-      "mullvadvpn"
+      "mullvad-vpn"
       "gcloud-cli"
+      "libreoffice"
     ];
   };
 }

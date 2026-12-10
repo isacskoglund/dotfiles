@@ -3,6 +3,7 @@
 	imports = [
 		./macos.nix
 		./brew.nix
+		./brave.nix
         inputs.nix-homebrew.darwinModules.nix-homebrew {
           nix-homebrew = {
             enable = true;

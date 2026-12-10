@@ -107,24 +107,26 @@
 
   programs.git = {
     enable = true;
-    userName = "Isac Skoglund";
-    userEmail = "isacskoglund02@gmail.com";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "Isac Skoglund";
+        email = "isacskoglund02@gmail.com";
+      };
       credential = {
         # Allow git to use the credentials from gh cli when pushing to github
         helper = "!gh auth git-credential";
       };
-    };
-    aliases = {
-      st = "status";
-      co = "checkout";
-      br = "branch";
-      cm = "commit -m";
-      df = "diff";
-      lg = "log --oneline --graph --decorate";
-      lga = "log --oneline --graph --decorate --all";
-      lga1 = "log --oneline --graph --decorate --all -n 1";
-      lga2 = "log --oneline --graph --decorate --all -n 2";
+      alias = {
+        st = "status";
+        co = "checkout";
+        br = "branch";
+        cm = "commit -m";
+        df = "diff";
+        lg = "log --oneline --graph --decorate";
+        lga = "log --oneline --graph --decorate --all";
+        lga1 = "log --oneline --graph --decorate --all -n 1";
+        lga2 = "log --oneline --graph --decorate --all -n 2";
+      };
     };
   };
 
@@ -161,6 +163,8 @@
     viAlias = true;
     vimAlias = true;
     vimdiffAlias = true;
+    withRuby = true;
+    withPython3 = true;
 
     extraPackages = with pkgs; [
       gopls
