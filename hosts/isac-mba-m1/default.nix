@@ -4,6 +4,7 @@
 		./macos.nix
 		./brew.nix
 		./brave.nix
+		./nix-gc.nix
         inputs.nix-homebrew.darwinModules.nix-homebrew {
           nix-homebrew = {
             enable = true;
